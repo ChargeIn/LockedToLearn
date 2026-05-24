@@ -12,8 +12,10 @@
     <string name="loading">Loading…</string>
     <string name="downloading">Downloading…</string>
 
-    <string name="add_word">Save</string>
+    <string name="add_word">Add</string>
     <string name="add_word_title">Add new word combination</string>
+    <string name="word_list">Vocabulary List</string>
+    <string name="no_words">The vocabulary is empty.</string>
     <string name="word">Native Word</string>
     <string name="translation">Translation</string>
 

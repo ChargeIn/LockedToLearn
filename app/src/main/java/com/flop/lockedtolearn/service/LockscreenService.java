@@ -157,6 +157,14 @@ public class LockscreenService extends Service {
         if (this.isLocked() || this.phoneState != TelephonyManager.CALL_STATE_IDLE) {
             return;
         }
+
+        View lockView = this.game.createLockView();
+
+        if (lockView == null) {
+            this.unlockScreen();
+            return;
+        }
+
         this.registerPhoneStateListener();
 
         WindowManager windowManager = (WindowManager) getApplicationContext().getSystemService(Context.WINDOW_SERVICE);
@@ -177,13 +185,6 @@ public class LockscreenService extends Service {
                 PixelFormat.TRANSLUCENT
         );
         layoutParams.gravity = Gravity.TOP | Gravity.LEFT;
-
-        View lockView = this.game.createLockView();
-
-        if (lockView == null) {
-            this.unlockScreen();
-            return;
-        }
 
         windowManager.addView(lockView, layoutParams);
         this.view = lockView;

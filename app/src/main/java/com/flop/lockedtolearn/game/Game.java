@@ -48,7 +48,7 @@ public class Game {
     static String settingsPath = "settings.txt";
     static String v_separator = "<v-sep>";
 
-    HashMap<String, String> all = new HashMap<>();
+    public HashMap<String, String> all = new HashMap<>();
     String[] allKeys = new String[0];
     boolean isLoaded = false;
     boolean loading = false;

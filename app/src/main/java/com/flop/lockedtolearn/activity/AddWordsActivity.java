@@ -9,6 +9,8 @@ import android.view.View;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.flop.lockedtolearn.R;
 import com.flop.lockedtolearn.game.Game;
@@ -18,6 +20,7 @@ import com.google.android.material.textfield.TextInputEditText;
 public class AddWordsActivity extends AppCompatActivity {
 
     private Game game;
+    private WordListAdapter adapter;
     boolean isServiceRunning = false;
 
     @Override
@@ -27,6 +30,21 @@ public class AddWordsActivity extends AppCompatActivity {
 
         Vibrator vibrator = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
         this.game = new Game(getApplicationContext(), vibrator);
+        this.game.readVocabulary();
+
+        this.setupWordList();
+    }
+
+    private void setupWordList() {
+        if (!this.game.all.isEmpty()) {
+            findViewById(R.id.empty_list_marker).setVisibility(View.GONE);
+        }
+
+        RecyclerView recyclerView = findViewById(R.id.word_list);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+
+        this.adapter = new WordListAdapter(this.game.all);
+        recyclerView.setAdapter(adapter);
     }
 
     public void back(View view) {
@@ -66,5 +84,7 @@ public class AddWordsActivity extends AppCompatActivity {
         translationInput.setText("");
 
         Toast.makeText(getApplicationContext(), "Word added successfully", Toast.LENGTH_SHORT).show();
+
+        this.adapter.addItem(this.game.all, nativeWordStr);
     }
 }
