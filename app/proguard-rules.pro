@@ -66,3 +66,4 @@
 -dontwarn org.osgi.framework.BundleContext
 -dontwarn org.osgi.framework.FrameworkUtil
 -dontwarn org.osgi.framework.ServiceReference
+-dontwarn com.github.luben.zstd.ZstdInputStream
