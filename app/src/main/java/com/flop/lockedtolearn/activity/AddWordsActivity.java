@@ -43,7 +43,10 @@ public class AddWordsActivity extends AppCompatActivity {
         RecyclerView recyclerView = findViewById(R.id.word_list);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        this.adapter = new WordListAdapter(this.game.all);
+        this.adapter = new WordListAdapter(this.game.all, (key, pos) -> {
+            this.game.delete(key);
+            this.adapter.removeItem(pos);
+        });
         recyclerView.setAdapter(adapter);
     }
 
@@ -86,5 +89,9 @@ public class AddWordsActivity extends AppCompatActivity {
         Toast.makeText(getApplicationContext(), "Word added successfully", Toast.LENGTH_SHORT).show();
 
         this.adapter.addItem(this.game.all, nativeWordStr);
+
+        if (!this.game.all.isEmpty()) {
+            findViewById(R.id.empty_list_marker).setVisibility(View.GONE);
+        }
     }
 }

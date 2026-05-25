@@ -78,6 +78,11 @@ public class Game {
         this.inflater = (LayoutInflater) this.context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
     }
 
+    public void reset() {
+        this.isLoaded = false;
+        this.all.clear();
+    }
+
     public void readVocabulary() {
         if (this.isLoaded) {
             return;
@@ -463,6 +468,11 @@ public class Game {
         this.all = new HashMap<>();
         this.allKeys = new String[0];
         this.learnSetKeys = new String[0];
+        this.saveAll();
+    }
+
+    public void delete(String key) {
+        this.all.remove(key);
         this.saveAll();
     }
 

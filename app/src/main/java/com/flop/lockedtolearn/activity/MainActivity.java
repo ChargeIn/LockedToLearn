@@ -155,6 +155,14 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void toggleService() {
+        this.game.reset();
+        this.game.readVocabulary();
+
+        if (this.game.all.size() < 4 && !this.serviceRunning) {
+            Toast.makeText(getApplicationContext(), "You need at leased 4 words to start.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         Intent intent = new Intent(MainActivity.this, LockscreenService.class);
         if (this.serviceRunning) {
             stopService(intent);

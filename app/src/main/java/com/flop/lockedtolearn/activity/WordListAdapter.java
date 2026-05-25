@@ -18,10 +18,12 @@ import java.util.Map;
 public class WordListAdapter extends RecyclerView.Adapter<WordListAdapter.WordListViewHolder> {
 
     private List<Map.Entry<String, String>> items;
+    DeleteWordPairCallback deleteCallback;
 
-    public WordListAdapter(HashMap<String, String> items) {
+    public WordListAdapter(HashMap<String, String> items, DeleteWordPairCallback deleteCallback) {
         this.items = new ArrayList<>(items.entrySet());
         this.items.sort(Map.Entry.comparingByKey());
+        this.deleteCallback = deleteCallback;
     }
 
     public void addItem(HashMap<String, String> items, String addedKey) {
@@ -40,6 +42,11 @@ public class WordListAdapter extends RecyclerView.Adapter<WordListAdapter.WordLi
         this.notifyItemInserted(i);
     }
 
+    public void removeItem(int pos) {
+        this.items.remove(pos);
+        this.notifyItemRemoved(pos);
+    }
+
     @NonNull
     @Override
     public WordListViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -54,6 +61,7 @@ public class WordListAdapter extends RecyclerView.Adapter<WordListAdapter.WordLi
 
         holder.word.setText(item.getKey());
         holder.translation.setText(item.getValue());
+        holder.deleteCallback = this.deleteCallback;
     }
 
     @Override
@@ -64,6 +72,7 @@ public class WordListAdapter extends RecyclerView.Adapter<WordListAdapter.WordLi
     static class WordListViewHolder extends RecyclerView.ViewHolder {
         TextView word;
         TextView translation;
+        DeleteWordPairCallback deleteCallback;
 
         public WordListViewHolder(@NonNull View itemView) {
 
@@ -71,6 +80,12 @@ public class WordListAdapter extends RecyclerView.Adapter<WordListAdapter.WordLi
 
             this.word = itemView.findViewById(R.id.word_pair_word);
             this.translation = itemView.findViewById(R.id.word_pair_translation);
+
+            itemView.findViewById(R.id.remove_word_pair).setOnClickListener(view -> {
+                if (this.deleteCallback != null) {
+                    this.deleteCallback.onDeleteWordPair(this.word.getText().toString(), this.getLayoutPosition());
+                }
+            });
         }
     }
 }
