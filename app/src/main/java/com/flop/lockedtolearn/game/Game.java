@@ -366,7 +366,7 @@ public class Game {
         int correctAnswer = (int) (Math.random() * this.learnSetKeys.length);
         this.questionTextView.setText(reverse ? this.all.get(this.learnSetKeys[correctAnswer]) : this.learnSetKeys[correctAnswer]);
 
-        int[] wrongAnswers = new int[3];
+        int[] wrongAnswers = {-1, -1, -1};
 
         int i = 0;
         while (i < 3) {
